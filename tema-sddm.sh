@@ -32,11 +32,14 @@ for c in LoginFieldBackgroundColor PasswordFieldBackgroundColor; do ajustar $c "
 for c in LoginButtonBackgroundColor HighlightBackgroundColor HighlightBorderColor DropdownSelectedBackgroundColor WarningColor; do ajustar $c "#007acc"; done
 for c in HoverUserIconColor HoverPasswordIconColor HoverSystemButtonsIconsColor HoverSessionButtonTextColor; do ajustar $c "#33a1ff"; done
 
-# Mesmo papel de parede do desktop, se estiver disponível
-for img in "$(dirname "$(readlink -f "$0")")"/dotfiles/wallpapers/tioseus-padrao.jpg "$HOME/Pictures/Wallpapers/tioseus-padrao.jpg"; do
+# Fundo do login. Para trocar: bash tema-sddm.sh nome-da-imagem.jpg
+FUNDO="${1:-gargantua-black-3840x2160-9621.jpg}"
+REPO="$(dirname "$(readlink -f "$0")")"
+for img in "$REPO/dotfiles/wallpapers/$FUNDO" "$HOME/Pictures/Wallpapers/$FUNDO"; do
     if [ -f "$img" ]; then
-        cp "$img" "$tmp/tema/Backgrounds/tioseus.jpg"
-        ajustar Background Backgrounds/tioseus.jpg
+        ext="${img##*.}"
+        cp "$img" "$tmp/tema/Backgrounds/tioseus.$ext"
+        ajustar Background "Backgrounds/tioseus.$ext"
         break
     fi
 done
