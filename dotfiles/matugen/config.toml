@@ -1,5 +1,0 @@
-[config]
-
-[templates.waybar]
-input_path = "~/.config/matugen/templates/colors-waybar.css"
-output_path = "~/.cache/matugen/colors-waybar.css"

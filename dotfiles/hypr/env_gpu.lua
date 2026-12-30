@@ -1,1 +1,0 @@
--- Preenchido pelo setup.sh conforme a placa de vídeo.
