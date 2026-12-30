@@ -24,13 +24,7 @@ hl.config({
         touchpad = {
             natural_scroll = true,
             tap_to_click = true,
-            disable_while_typing = true,
-            clickfinger_behavior = "clickfinger",
-            scroll_factor = 1.0,
-            scroll_method = "two_finger",
             tap_button_map = "lrm",
-            drag_lock = false,
-            middle_button_emulation = false,
         },
     },
     misc = {
