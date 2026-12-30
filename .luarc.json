@@ -1,0 +1,14 @@
+{
+  "Lua": {
+    "diagnostics": {
+      "globals": ["hl"]
+    },
+    "workspace": {
+      "library": ["${3rd}/luv/library"],
+      "checkThirdParty": false
+    },
+    "telemetry": {
+      "enable": false
+    }
+  }
+}

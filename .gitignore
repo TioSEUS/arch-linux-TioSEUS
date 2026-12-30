@@ -1,0 +1,13 @@
+# Wallpapers (arquivos grandes, não versionar)
+dotfiles/wallpapers/*
+!dotfiles/wallpapers/.gitkeep
+
+# Backups locais
+*.backup-*
+*~
+
+# Cache do matugen
+.cache/matugen/
+
+# Logs
+*.log
