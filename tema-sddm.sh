@@ -13,6 +13,34 @@ git clone -q https://github.com/Keyitdev/sddm-astronaut-theme.git "$tmp/tema"
 git -C "$tmp/tema" checkout -q "$VERSAO"
 rm -rf "$tmp/tema/.git"
 
+# ---------- visual TioSEUS ----------
+CONF="$tmp/tema/Themes/astronaut.conf"
+ajustar() { sed -i "s|^$1=.*|$1=\"$2\"|" "$CONF"; }
+
+# Tamanhos seguem a tela real (o tema vem fixo em 1920x1080)
+ajustar ScreenWidth ""
+ajustar ScreenHeight ""
+ajustar FontSize ""
+# Painel lateral escuro, nas cores do desktop
+ajustar FormPosition left
+ajustar HaveFormBackground true
+ajustar PartialBlur false
+ajustar RoundCorners 12
+ajustar HideVirtualKeyboard true
+for c in FormBackgroundColor BackgroundColor DimBackgroundColor DropdownBackgroundColor; do ajustar $c "#05080f"; done
+for c in LoginFieldBackgroundColor PasswordFieldBackgroundColor; do ajustar $c "#121f35"; done
+for c in LoginButtonBackgroundColor HighlightBackgroundColor HighlightBorderColor DropdownSelectedBackgroundColor WarningColor; do ajustar $c "#007acc"; done
+for c in HoverUserIconColor HoverPasswordIconColor HoverSystemButtonsIconsColor HoverSessionButtonTextColor; do ajustar $c "#33a1ff"; done
+
+# Mesmo papel de parede do desktop, se estiver disponível
+for img in "$(dirname "$(readlink -f "$0")")"/dotfiles/wallpapers/tioseus-padrao.jpg "$HOME/Pictures/Wallpapers/tioseus-padrao.jpg"; do
+    if [ -f "$img" ]; then
+        cp "$img" "$tmp/tema/Backgrounds/tioseus.jpg"
+        ajustar Background Backgrounds/tioseus.jpg
+        break
+    fi
+done
+
 sudo rm -rf "$DESTINO"
 sudo mkdir -p "$DESTINO" /usr/share/fonts/$NOME /etc/sddm.conf.d
 sudo cp -a "$tmp/tema/." "$DESTINO/"
@@ -24,8 +52,7 @@ sudo tee "$DESTINO/Themes/astronaut.conf.user" >/dev/null <<'CONF'
 [General]
 Locale="pt_BR"
 HourFormat="HH:mm"
-DateFormat="dddd, d 'de' MMMM"
-HeaderText="Bem-vindo!"
+DateFormat="d 'de' MMMM"
 TranslatePlaceholderUsername="Usuário"
 TranslatePlaceholderPassword="Senha"
 TranslateLogin="Entrar"
