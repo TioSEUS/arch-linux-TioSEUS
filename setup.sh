@@ -80,9 +80,18 @@ perguntar "Continuar?" || exit 0
 PKGS+=(hyprland xdg-desktop-portal-hyprland xdg-desktop-portal-gtk qt5-wayland qt6-wayland qt6ct
     waybar swaync awww matugen kitty grim slurp jq nautilus discord sddm fish mangohud fastfetch
     polkit-gnome gnome-keyring darkman networkmanager bluez bluez-utils
-    pipewire pipewire-pulse pipewire-alsa wireplumber pavucontrol playerctl brightnessctl
+    pipewire pipewire-pulse pipewire-alsa pipewire-jack wireplumber pavucontrol playerctl brightnessctl
     ttf-jetbrains-mono-nerd ttf-font-awesome noto-fonts noto-fonts-emoji)
 $NOTEBOOK && PKGS+=(power-profiles-daemon)
+# PulseAudio e JACK2 conflitam com o PipeWire: remove antes (só o que existir)
+ANTIGOS=()
+for p in pulseaudio pulseaudio-alsa pulseaudio-bluetooth pulseaudio-equalizer pulseaudio-jack pulseaudio-lirc pulseaudio-zeroconf jack2; do
+    grep -qx "$p" <<<"$(pacman -Qq)" && ANTIGOS+=("$p")
+done
+if [ "${#ANTIGOS[@]}" -gt 0 ]; then
+    echo "🔁 Trocando pelo PipeWire: ${ANTIGOS[*]}"
+    sudo pacman -Rdd --noconfirm "${ANTIGOS[@]}"
+fi
 sudo pacman -S --needed --noconfirm "${PKGS[@]}"
 
 if ! command -v yay >/dev/null; then
