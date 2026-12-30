@@ -25,8 +25,9 @@ hl.config({
             natural_scroll = true,
             tap_to_click = true,
             tap_button_map = "lrm",
+            disable_while_typing = true,
         },
-    },
+    }, 
     misc = {
         vrr = 1,
         force_default_wallpaper = 0,

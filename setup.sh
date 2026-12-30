@@ -82,7 +82,8 @@ PKGS+=(hyprland xdg-desktop-portal-hyprland xdg-desktop-portal-gtk qt5-wayland q
     waybar swaync awww matugen kitty grim slurp jq nautilus discord sddm fish mangohud fastfetch
     polkit-gnome gnome-keyring gnome-themes-extra gsettings-desktop-schemas networkmanager bluez bluez-utils
     pipewire pipewire-pulse pipewire-alsa pipewire-jack wireplumber pavucontrol playerctl brightnessctl
-    ttf-jetbrains-mono-nerd ttf-font-awesome noto-fonts noto-fonts-emoji wlr-randr)
+    ttf-jetbrains-mono-nerd ttf-font-awesome noto-fonts noto-fonts-emoji wlr-randr
+    libinput-tools xf86-input-libinput)
 $NOTEBOOK && PKGS+=(power-profiles-daemon)
 AUR_JOGOS=()
 if $JOGOS; then
