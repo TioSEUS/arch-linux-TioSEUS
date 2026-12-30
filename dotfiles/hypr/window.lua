@@ -13,3 +13,6 @@ regra("chrome-sem-blur", "^(google-chrome)$", { no_blur = true })
 
 -- Jogos: tela cheia com menor latência (tearing) e sem a tela apagar
 regra("jogos", "^(steam_app_.*|gamescope)$", { immediate = true, idle_inhibit = "focus" })
+
+-- Sem transparência em jogos e vídeos
+regra("opacos", "^(steam_app_.*|gamescope|mpv|vlc)$", { opaque = true })

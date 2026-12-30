@@ -1,7 +1,7 @@
 hl.config({
     general = {
-        gaps_in = 4,
-        gaps_out = 10,
+        gaps_in = 2,
+        gaps_out = 4,
         border_size = 2,
         col = {
             active_border = { colors = { "rgba(005699ee)", "rgba(007accff)" }, angle = 45 },
@@ -12,6 +12,8 @@ hl.config({
     },
     decoration = {
         rounding = 12,
+        active_opacity = 0.95,
+        inactive_opacity = 0.90,
         blur = { enabled = true, size = 6, passes = 3 },
     },
     dwindle = { force_split = 0, preserve_split = true },
