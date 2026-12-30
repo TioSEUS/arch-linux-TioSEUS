@@ -10,3 +10,6 @@ regra("bluetooth", "^(blueman-manager)$", { float = true })
 regra("rede", "^(nm-connection-editor)$", { float = true })
 regra("polkit", "^(polkit-gnome-authentication-agent-1)$", { float = true, center = true })
 regra("chrome-sem-blur", "^(google-chrome)$", { no_blur = true })
+
+-- Jogos: tela cheia com menor latência (tearing) e sem a tela apagar
+regra("jogos", "^(steam_app_.*|gamescope)$", { immediate = true, idle_inhibit = "focus" })

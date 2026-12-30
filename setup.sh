@@ -67,6 +67,7 @@ echo
 echo "Teclado:  1) ABNT2 (Brasil)   2) US Internacional"
 read -rp "Escolha [1/2, padrão 1]: " TECLADO
 AUTOLOGIN=false; perguntar "Entrar automaticamente, sem senha?" && AUTOLOGIN=true
+JOGOS=false; perguntar "Instalar o pacote de jogos (Steam, Lutris, Heroic, Prism Launcher)?" && JOGOS=true
 MEUS_MONITORES=false
 $NOTEBOOK || { perguntar "Usar o layout de 2 monitores do TioSEUS?" && MEUS_MONITORES=true; }
 
@@ -79,10 +80,17 @@ perguntar "Continuar?" || exit 0
 # ---------- pacotes ----------
 PKGS+=(hyprland xdg-desktop-portal-hyprland xdg-desktop-portal-gtk qt5-wayland qt6-wayland qt6ct
     waybar swaync awww matugen kitty grim slurp jq nautilus discord sddm fish mangohud fastfetch
-    polkit-gnome gnome-keyring darkman networkmanager bluez bluez-utils
+    polkit-gnome gnome-keyring gnome-themes-extra gsettings-desktop-schemas networkmanager bluez bluez-utils
     pipewire pipewire-pulse pipewire-alsa pipewire-jack wireplumber pavucontrol playerctl brightnessctl
     ttf-jetbrains-mono-nerd ttf-font-awesome noto-fonts noto-fonts-emoji)
 $NOTEBOOK && PKGS+=(power-profiles-daemon)
+AUR_JOGOS=()
+if $JOGOS; then
+    PKGS+=(steam lutris prismlauncher gamemode lib32-gamemode gamescope lib32-mangohud)
+    # Sem GPU reconhecida (ex.: VM), define o Vulkan para o pacman não escolher um driver errado
+    if ! $TEM_AMD && ! $TEM_INTEL && ! $TEM_NVIDIA; then PKGS+=(vulkan-swrast lib32-vulkan-swrast); fi
+    AUR_JOGOS=(heroic-games-launcher-bin protonup-qt-bin)
+fi
 # PulseAudio e JACK2 conflitam com o PipeWire: remove antes (só o que existir)
 ANTIGOS=()
 for p in pulseaudio pulseaudio-alsa pulseaudio-bluetooth pulseaudio-equalizer pulseaudio-jack pulseaudio-lirc pulseaudio-zeroconf jack2; do
@@ -100,7 +108,7 @@ if ! command -v yay >/dev/null; then
     (cd "$tmp" && makepkg -si --noconfirm)
     rm -rf "$tmp"
 fi
-yay -S --needed --noconfirm "${AUR[@]}" walker-bin elephant-bin elephant-desktopapplications-bin brave-bin
+yay -S --needed --noconfirm "${AUR[@]}" "${AUR_JOGOS[@]}" walker-bin elephant-bin elephant-desktopapplications-bin brave-bin
 
 # ---------- dotfiles (com backup) ----------
 BACKUP="$HOME/.config-backup-$(date +%Y%m%d-%H%M%S)"
@@ -111,8 +119,19 @@ for d in hypr waybar fish fastfetch MangoHud kitty matugen; do
     mkdir -p "$HOME/.config/$d"
     cp -r "dotfiles/$d/." "$HOME/.config/$d/"
 done
-chmod +x "$HOME"/.config/hypr/scripts/*.sh "$HOME"/.config/waybar/scripts/*.sh
+find "$HOME/.config/hypr/scripts" "$HOME/.config/waybar/scripts" -type f -exec chmod +x {} +
 mkdir -p "$HOME/Pictures/Wallpapers" "$HOME/.cache/matugen"
+cp -n dotfiles/wallpapers/* "$HOME/Pictures/Wallpapers/" || true
+
+# ---------- tema escuro (GTK e Qt) ----------
+for v in 3.0 4.0; do
+    mkdir -p "$HOME/.config/gtk-$v"
+    [ -f "$HOME/.config/gtk-$v/settings.ini" ] ||
+        printf '[Settings]\ngtk-theme-name=Adwaita-dark\ngtk-application-prefer-dark-theme=1\n' > "$HOME/.config/gtk-$v/settings.ini"
+done
+mkdir -p "$HOME/.config/qt6ct"
+[ -f "$HOME/.config/qt6ct/qt6ct.conf" ] ||
+    printf '[Appearance]\ncustom_palette=true\ncolor_scheme_path=/usr/share/qt6ct/colors/darker.conf\nstyle=Fusion\n' > "$HOME/.config/qt6ct/qt6ct.conf"
 
 H="$HOME/.config/hypr"
 $MEUS_MONITORES && cp "$H/monitors-tioseus.lua" "$H/monitors.lua"
@@ -146,7 +165,15 @@ sudo mkdir -p /etc/sddm.conf.d
 if $AUTOLOGIN; then
     printf '[Autologin]\nUser=%s\nSession=hyprland\n' "$USER" | sudo tee /etc/sddm.conf.d/autologin.conf >/dev/null
 fi
+bash ./tema-sddm.sh
+# Teclado da tela de login igual ao escolhido
+if [ "$TECLADO" = "2" ]; then
+    sudo localectl set-x11-keymap us pc105 intl
+else
+    sudo localectl set-x11-keymap br abnt2
+fi
 sudo systemctl enable sddm NetworkManager bluetooth
+$JOGOS && sudo usermod -aG gamemode "$USER"
 $NOTEBOOK && sudo systemctl enable power-profiles-daemon
 [ "$SHELL" = /usr/bin/fish ] || sudo chsh -s /usr/bin/fish "$USER"
 

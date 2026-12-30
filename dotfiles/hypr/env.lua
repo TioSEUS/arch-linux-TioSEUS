@@ -9,7 +9,7 @@ local vars = {
     QT_QPA_PLATFORMTHEME = "qt6ct",
     QT_WAYLAND_DISABLE_WINDOWDECORATION = "1",
     QT_AUTO_SCREEN_SCALE_FACTOR = "1",
-    GTK_THEME           = "Adwaita:dark",
+    GTK_THEME           = "Adwaita-dark",
     XCURSOR_SIZE        = "24",
     HYPRCURSOR_SIZE     = "24",
 }

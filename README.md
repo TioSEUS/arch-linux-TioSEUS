@@ -13,6 +13,18 @@ curl -O https://raw.githubusercontent.com/TioSEUS/arch-linux-TioSEUS/main/instal
 - Notebook: bateria na Waybar e no MangoHud, perfis de energia
 - Desktop: o módulo de bateria fica oculto
 
+## Jogos (opcional)
+Steam, Lutris, Heroic, Prism Launcher, ProtonUp-Qt, GameMode, Gamescope e MangoHud.
+Nas opções de inicialização de um jogo na Steam:
+
+```
+gamemoderun mangohud %command%
+```
+
+## Tela de login
+[sddm-astronaut-theme](https://github.com/Keyitdev/sddm-astronaut-theme) (GPL-3.0) em português.
+Para instalar só o tema: `bash tema-sddm.sh`
+
 ## Estrutura
 ```text
 ├── dotfiles/
