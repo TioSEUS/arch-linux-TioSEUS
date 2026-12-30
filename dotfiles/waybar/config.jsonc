@@ -1,0 +1,112 @@
+{
+    "layer": "top",
+    "position": "top",
+    "mod": "dock",
+    "exclusive": true,
+    "passthrough": false,
+    "gtk-layer-shell": true,
+    "height": 38,
+    "margin-top": 8,
+    "margin-left": 10,
+    "margin-right": 10,
+
+    "modules-left": ["custom/shutdown", "custom/reboot", "custom/logout", "hyprland/window", "custom/wallpaper"],
+    "modules-center": ["hyprland/workspaces"],
+    "modules-right": ["cpu", "memory", "custom/gpu", "pulseaudio", "pulseaudio#microphone", "bluetooth", "network", "custom/battery", "tray", "custom/notification", "clock"],
+
+    "custom/shutdown": { "format": "⏻ ", "tooltip": false, "on-click": "systemctl poweroff" },
+    "custom/reboot": { "format": "⭮ ", "tooltip": false, "on-click": "systemctl reboot" },
+    "custom/logout": { "format": "󰈆 ", "tooltip": false, "on-click": "hyprctl dispatch 'hl.dsp.exit()'" },
+
+    "hyprland/window": { "format": " {} ", "separate-outputs": true, "max-length": 20 },
+
+    "custom/wallpaper": {
+        "format": "󰋩 ",
+        "on-click": "~/.config/hypr/scripts/wallpaper.sh",
+        "tooltip-format": "Trocar papel de parede e cores"
+    },
+
+    "hyprland/workspaces": {
+        "disable-scroll": true,
+        "all-outputs": true,
+        "format": "{name}"
+    },
+
+    "cpu": {
+        "interval": 2,
+        "format": " {usage}%",
+        "tooltip": true,
+        "tooltip-format": "Uso total: {usage}%\nFrequência: {avg_frequency} GHz"
+    },
+
+    "memory": {
+        "interval": 10,
+        "format": "󰍛 {percentage}%",
+        "tooltip": true,
+        "tooltip-format": "Utilizado: {used:0.1f}GB\nLivre: {avail:0.1f}GB\nTotal: {total:0.1f}GB"
+    },
+
+    "custom/gpu": {
+        "interval": 3,
+        "exec": "~/.config/waybar/scripts/gpu.sh",
+        "format": "󰢮 {}%",
+        "tooltip": false
+    },
+
+    "custom/battery": {
+        "interval": 10,
+        "exec": "~/.config/waybar/scripts/battery.sh",
+        "return-type": "json"
+    },
+
+     "pulseaudio": {
+        "format": "{icon} {volume}%",
+        "format-muted": "󰝟 Muted",
+        "format-icons": { "default": ["󰕿", "󰖀", "󰕾"] },
+        "on-click": "pavucontrol"
+    },
+
+    "pulseaudio#microphone": {
+        "format": "{format_source}",
+        "format-source": " {volume}%",
+        "format-source-muted": " Muted",
+        "on-click": "pavucontrol"
+    },
+
+    "bluetooth": {
+        "format": "󰂲",
+        "format-connected": "󰂱 {device_alias}",
+        "format-on": "",
+        "format-off": "󰂲",
+        "tooltip-format": "Bluetooth ativado\nClique para gerenciar",
+        "tooltip-format-connected": "Conectado a: {device_alias}\nEndereço: {device_address}",
+        "on-click": "kitty -e bluetoothctl"
+    },
+
+    "network": {
+        "format-wifi": "󰤨 {signalStrength}%",
+        "format-ethernet": "󰈀 ",
+        "format-disconnected": "󰤮 ",
+        "on-click": "kitty -e nmtui",
+        "tooltip-format": "{ifname} via {gwaddr}"
+    },
+
+    "tray": { "icon-size": 16, "spacing": 10 },
+
+    "custom/notification": {
+        "tooltip": false,
+        "format": "{icon}",
+        "format-icons": {
+            "notification": "<span foreground='red'><sup>•</sup></span>",
+            "none": "",
+            "dnd-notification": "<span foreground='red'><sup>•</sup></span>",
+            "dnd-none": ""
+        },
+        "return-type": "json",
+        "exec-if": "which swaync-client",
+        "exec": "swaync-client -swb",
+        "on-click": "swaync-client -t -sw"
+    },
+
+    "clock": { "format": "{:%H:%M}" }
+}
